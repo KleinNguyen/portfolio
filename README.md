@@ -1,23 +1,13 @@
-# Nguyễn Sỹ Hương — Portfolio
+# Nguyen Sy Huong — Portfolio
 
-Portfolio cá nhân giới thiệu thông tin, kỹ năng và các dự án web của tôi.
+My personal portfolio showcases my profile, technical skills, and web projects.
 
-## Xem portfolio
+## View Portfolio
 
-[Mở portfolio trực tiếp](https://kleinnguyen.github.io/portfolio/)
+[Open the portfolio](https://kleinnguyen.github.io/portfolio/)
 
-## Công nghệ
+## Technologies
 
 - HTML
 - CSS
 - JavaScript
-
-## Chạy local
-
-Mở trực tiếp `index.html` bằng trình duyệt, hoặc chạy server tĩnh:
-
-```bash
-python -m http.server 8000
-```
-
-Sau đó truy cập `http://localhost:8000`.
