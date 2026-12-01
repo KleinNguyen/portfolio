@@ -1,6 +1,6 @@
 # Nguyen Sy Huong — Portfolio
 
-My personal portfolio showcases my profile, technical skills, and web projects.
+My personal portfolio showcases my profile, technical skills, and projects across web, mobile, and game development.
 
 ## View Portfolio
 
@@ -11,3 +11,14 @@ My personal portfolio showcases my profile, technical skills, and web projects.
 - HTML
 - CSS
 - JavaScript
+- Vue.js
+- Node.js
+- ASP.NET Core
+- PHP
+- MongoDB
+- MySQL
+- Flutter
+- Dart
+- Firebase
+- Unity
+- C#
