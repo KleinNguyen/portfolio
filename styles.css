@@ -135,6 +135,7 @@ a { color: inherit; text-decoration: none; }
 .project-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
 .project-card { min-width: 0; display: grid; grid-template-columns: minmax(250px, .34fr) minmax(0, .66fr); overflow: hidden; border: 1px solid var(--line); background: white; border-radius: 8px; }
 .project-large { grid-row: auto; }
+.project-game { grid-template-columns: minmax(0, 1fr); }
 .project-preview { min-height: 320px; position: relative; overflow: hidden; display: grid; place-items: center; }
 .project-info { min-width: 0; height: auto; display: flex; align-items: center; padding: 36px 40px; }
 .project-copy { width: 100%; }
@@ -149,6 +150,18 @@ a { color: inherit; text-decoration: none; }
 .project-tags li { padding: 7px 10px; border: 1px solid var(--line); border-radius: 20px; color: var(--muted); font: 500 9px "DM Mono", monospace; }
 .project-actions { display: flex; flex-wrap: wrap; gap: 18px; }
 .project-actions a { color: var(--ink); font-size: 12px; font-weight: 800; border-bottom: 1px solid var(--cyan-deep); padding-bottom: 5px; }
+.game-carousel { padding: 16px; background: #171923; }
+.game-carousel-slide { margin: 0; overflow: hidden; border-radius: 8px; background: white; }
+.game-carousel-link { display: block; overflow: hidden; background: #0b0d13; }
+.game-carousel-link:focus-visible { outline: 3px solid var(--cyan); outline-offset: -3px; }
+.game-carousel-image { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.game-carousel-caption { min-height: 40px; padding: 10px 12px; color: var(--muted); font-size: 12px; font-weight: 700; }
+.game-carousel-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; color: white; }
+.game-carousel-navigation { display: flex; align-items: center; gap: 12px; font: 500 11px "DM Mono", monospace; }
+.game-carousel-controls button { min-width: 38px; height: 36px; border: 1px solid rgba(255,255,255,.25); border-radius: 5px; background: rgba(255,255,255,.08); color: white; cursor: pointer; }
+.game-carousel-controls button:hover { border-color: var(--cyan); }
+.game-carousel-controls button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.game-carousel-controls .game-carousel-toggle { padding: 0 12px; font-size: 11px; font-weight: 700; }
 
 .preview-vocab { background: #e2f3f6; padding: 40px 24px; align-content: center; }
 .browser-bar { height: 26px; display: flex; align-items: center; gap: 5px; padding-left: 12px; background: #fafbf8; border-radius: 7px 7px 0 0; }
@@ -171,19 +184,6 @@ a { color: inherit; text-decoration: none; }
 .forum-window p { display: flex; align-items: center; gap: 10px; height: 48px; border-bottom: 1px solid #f0f2ec; }
 .forum-window p i { width: 28px; height: 28px; border-radius: 50%; background: #d7edf1; }
 .forum-window p b { width: 55%; height: 7px; border-radius: 5px; background: #dfe3da; }
-.preview-game { padding: 24px; background: #d7edf1; }
-.game-screen { width: 100%; max-width: 310px; padding: 16px; border: 1px solid rgba(255,255,255,.2); border-radius: 10px; background: #202a43; box-shadow: 0 16px 40px rgba(31,42,67,.16); }
-.game-header { display: flex; justify-content: space-between; color: #b7c8dc; font: 500 8px "DM Mono", monospace; }
-.game-header b { color: var(--cyan); letter-spacing: 3px; }
-.game-battle { height: 132px; display: flex; align-items: center; justify-content: space-around; }
-.game-hero, .game-enemy { width: 58px; height: 74px; display: grid; place-items: center; border-radius: 50% 50% 18px 18px; font-size: 28px; }
-.game-hero { color: white; background: linear-gradient(160deg, #68d7e8, #168da7); }
-.game-enemy { color: #f4fcfd; background: linear-gradient(160deg, #7586a2, #384560); }
-.game-hand { display: flex; justify-content: center; gap: 7px; }
-.game-hand span { width: 68px; height: 88px; display: flex; flex-direction: column; justify-content: space-between; padding: 9px 7px; border: 1px solid #a9dfe7; border-radius: 6px; background: #f8fcfd; color: var(--ink); }
-.game-hand span:nth-child(2) { transform: translateY(-7px); }
-.game-hand b { font: 500 7px "DM Mono", monospace; }
-.game-hand i { align-self: end; color: var(--cyan-deep); font: 700 14px "DM Mono", monospace; font-style: normal; }
 .preview-mobile { padding: 20px; background: #d7edf1; }
 .phone-frame { width: 210px; height: 340px; position: relative; padding: 8px; border: 5px solid #202a43; border-radius: 28px; background: #202a43; box-shadow: 0 16px 38px rgba(31,42,67,.17); }
 .phone-notch { position: absolute; z-index: 1; width: 68px; height: 13px; top: 5px; left: 50%; transform: translateX(-50%); border-radius: 0 0 10px 10px; background: #202a43; }
@@ -256,6 +256,7 @@ footer { border-top: 1px solid var(--line); height: 110px; display: flex; align-
   .skill-card { min-height: 350px; }
   .project-header { align-items: start; flex-direction: column; gap: 20px; }
   .project-preview { min-height: 220px; }
+  .game-carousel { padding: 10px; }
   .preview-vocab { padding: 24px 18px; }
   .preview-ui { height: 260px; grid-template-columns: 52px 1fr; }
   .preview-content { padding: 18px; }

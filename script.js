@@ -37,7 +37,20 @@ const translations = {
     "skills.game": "Xây dựng gameplay, cơ chế chiến đấu và tiến trình trong Unity.",
     "projects.number": "03 / DỰ ÁN NỔI BẬT",
     "projects.title": "Dự án từ nhiều nền tảng.",
+    "project.game.galleryTitle": "Ảnh gameplay Mutant Hero",
+    "project.game.previous": "Ảnh trước",
+    "project.game.next": "Ảnh tiếp theo",
+    "project.game.pause": "Tạm dừng",
+    "project.game.resume": "Tiếp tục",
     "project.game.meta": "GAME UNITY · TURN-BASED DECK-BUILDER",
+    "project.game.screenshot1": "Màn hình chính",
+    "project.game.screenshot2": "Chọn nhân vật",
+    "project.game.screenshot3": "Bản đồ hành trình",
+    "project.game.screenshot4": "Trận chiến",
+    "project.game.screenshot5": "Sự kiện ngẫu nhiên",
+    "project.game.screenshot6": "Giao tranh",
+    "project.game.screenshot7": "Cửa hàng",
+    "project.game.screenshot8": "Khu vực nghỉ ngơi",
     "project.game.label1": "01 / CHIẾN ĐẤU",
     "project.game.label2": "02 / HÀNH TRÌNH",
     "project.game.label3": "03 / HỆ THỐNG",
@@ -78,6 +91,8 @@ const translations = {
     "project.forum.layer2": "Tạo và cập nhật bài viết kèm hình ảnh, quản lý chuyên mục và tài khoản người dùng.",
     "project.forum.layer3": "Ứng dụng PHP truy vấn dữ liệu qua PDO và prepared statements; mật khẩu tài khoản được lưu dưới dạng hash.",
     "project.live": "Mở bản chạy thử ↗",
+    "project.demo": "Demo chạy thử ↗",
+    "project.source": "Mã nguồn ↗",
     "contact.number": "04 / LIÊN HỆ",
     "contact.title": "Bạn muốn cùng làm một dự án?<br /><span>Hãy kết nối nhé.</span>",
     "contact.email": "Email",
@@ -115,7 +130,20 @@ const translations = {
     "skills.game": "Building gameplay systems, combat mechanics, and progression in Unity.",
     "projects.number": "03 / FEATURED PROJECTS",
     "projects.title": "Projects across platforms.",
+    "project.game.galleryTitle": "Mutant Hero gameplay screenshots",
+    "project.game.previous": "Previous screenshot",
+    "project.game.next": "Next screenshot",
+    "project.game.pause": "Pause",
+    "project.game.resume": "Resume",
     "project.game.meta": "UNITY GAME · TURN-BASED DECK-BUILDER",
+    "project.game.screenshot1": "Main menu",
+    "project.game.screenshot2": "Choose a hero",
+    "project.game.screenshot3": "Route map",
+    "project.game.screenshot4": "Combat",
+    "project.game.screenshot5": "Random event",
+    "project.game.screenshot6": "Combat encounter",
+    "project.game.screenshot7": "Shop",
+    "project.game.screenshot8": "Rest zone",
     "project.game.label1": "01 / COMBAT",
     "project.game.label2": "02 / RUNS",
     "project.game.label3": "03 / SYSTEMS",
@@ -156,6 +184,8 @@ const translations = {
     "project.forum.layer2": "Create and update posts with images, manage modules, and administer user accounts.",
     "project.forum.layer3": "PHP pages use PDO and parameterised database queries; account passwords are stored as hashes.",
     "project.live": "Open live project ↗",
+    "project.demo": "Try demo ↗",
+    "project.source": "Source code ↗",
     "contact.number": "04 / CONTACT",
     "contact.title": "Interested in working together?<br /><span>Let's get in touch.</span>",
     "contact.email": "Email",
@@ -165,13 +195,69 @@ const translations = {
   },
 };
 
+const gameScreenshots = [
+  { src: "assets/mutant-hero/01-title-screen.jpg", label: "project.game.screenshot1" },
+  { src: "assets/mutant-hero/02-hero-selection.jpg", label: "project.game.screenshot2" },
+  { src: "assets/mutant-hero/03-route-map.jpg", label: "project.game.screenshot3" },
+  { src: "assets/mutant-hero/04-combat.jpg", label: "project.game.screenshot4" },
+  { src: "assets/mutant-hero/05-event.jpg", label: "project.game.screenshot5" },
+  { src: "assets/mutant-hero/06-combat-encounter.jpg", label: "project.game.screenshot6" },
+  { src: "assets/mutant-hero/07-shop.jpg", label: "project.game.screenshot7" },
+  { src: "assets/mutant-hero/08-rest-zone.jpg", label: "project.game.screenshot8" },
+];
+let gameScreenshotIndex = 0;
+let gameCarouselPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function showGameScreenshot(index) {
+  gameScreenshotIndex = (index + gameScreenshots.length) % gameScreenshots.length;
+  const screenshot = gameScreenshots[gameScreenshotIndex];
+  const image = document.querySelector("#game-screenshot");
+  const link = document.querySelector("#game-screenshot-link");
+  const caption = document.querySelector("#game-screenshot-caption");
+  const count = document.querySelector("#game-screenshot-count");
+  const label = translations[document.documentElement.lang][screenshot.label];
+
+  image.src = screenshot.src;
+  image.dataset.i18nAlt = screenshot.label;
+  image.alt = label;
+  link.href = screenshot.src;
+  caption.dataset.i18n = screenshot.label;
+  caption.textContent = label;
+  count.textContent = `${gameScreenshotIndex + 1} / ${gameScreenshots.length}`;
+
+  const nextImage = new Image();
+  nextImage.src = gameScreenshots[(gameScreenshotIndex + 1) % gameScreenshots.length].src;
+}
+
+function updateGameCarouselToggle() {
+  const toggle = document.querySelector("#game-screenshot-toggle");
+  if (!toggle) return;
+  const key = gameCarouselPaused ? "project.game.resume" : "project.game.pause";
+  const label = translations[document.documentElement.lang][key];
+  toggle.dataset.i18n = key;
+  toggle.dataset.i18nAriaLabel = key;
+  toggle.textContent = label;
+  toggle.setAttribute("aria-label", label);
+}
+
 function setLanguage(language) {
   document.documentElement.lang = language;
   localStorage.setItem("portfolio-language", language);
+  updateGameCarouselToggle();
 
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     const key = element.dataset.i18n;
     if (translations[language][key]) element.innerHTML = translations[language][key];
+  });
+
+  document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+    const key = element.dataset.i18nAlt;
+    if (translations[language][key]) element.alt = translations[language][key];
+  });
+
+  document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+    const key = element.dataset.i18nAriaLabel;
+    if (translations[language][key]) element.setAttribute("aria-label", translations[language][key]);
   });
 
   document.querySelectorAll(".language-button").forEach((button) => {
@@ -204,6 +290,21 @@ document.querySelectorAll(".language-button").forEach((button) => {
 });
 
 setLanguage(localStorage.getItem("portfolio-language") || "vi");
+
+showGameScreenshot(0);
+document.querySelector("#game-screenshot-previous").addEventListener("click", () => {
+  showGameScreenshot(gameScreenshotIndex - 1);
+});
+document.querySelector("#game-screenshot-next").addEventListener("click", () => {
+  showGameScreenshot(gameScreenshotIndex + 1);
+});
+document.querySelector("#game-screenshot-toggle").addEventListener("click", () => {
+  gameCarouselPaused = !gameCarouselPaused;
+  updateGameCarouselToggle();
+});
+window.setInterval(() => {
+  if (!gameCarouselPaused) showGameScreenshot(gameScreenshotIndex + 1);
+}, 5000);
 
 const copyEmailButton = document.querySelector(".copy-email");
 

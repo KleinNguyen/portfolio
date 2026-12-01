@@ -150,12 +150,21 @@
         </div>
 
         <div class="project-grid">
-          <article class="project-card">
-            <div class="project-preview preview-game" aria-hidden="true">
-              <div class="game-screen">
-                <div class="game-header"><span>ACT I · MUTANT HEROES</span><b>● ● ●</b></div>
-                <div class="game-battle"><span class="game-hero">✦</span><span class="game-enemy">◆</span></div>
-                <div class="game-hand"><span><b>STRIKE</b><i>6</i></span><span><b>DEFEND</b><i>5</i></span><span><b>COMBO</b><i>3</i></span></div>
+          <article class="project-card project-game">
+            <div class="game-carousel" role="region" aria-roledescription="carousel" data-i18n-aria-label="project.game.galleryTitle">
+              <figure class="game-carousel-slide">
+                <a class="game-carousel-link" id="game-screenshot-link" href="assets/mutant-hero/01-title-screen.jpg" target="_blank" rel="noopener noreferrer">
+                  <img class="game-carousel-image" id="game-screenshot" src="assets/mutant-hero/01-title-screen.jpg" alt="Mutant Heroes main menu" data-i18n-alt="project.game.screenshot1" />
+                </a>
+                <figcaption class="game-carousel-caption" id="game-screenshot-caption" data-i18n="project.game.screenshot1">Màn hình chính</figcaption>
+              </figure>
+              <div class="game-carousel-controls">
+                <div class="game-carousel-navigation">
+                  <button type="button" id="game-screenshot-previous" aria-label="Previous screenshot" data-i18n-aria-label="project.game.previous">←</button>
+                  <span id="game-screenshot-count" aria-live="off">1 / 8</span>
+                  <button type="button" id="game-screenshot-next" aria-label="Next screenshot" data-i18n-aria-label="project.game.next">→</button>
+                </div>
+                <button type="button" class="game-carousel-toggle" id="game-screenshot-toggle" data-i18n="project.game.pause" data-i18n-aria-label="project.game.pause">Tạm dừng</button>
               </div>
             </div>
             <div class="project-info">
@@ -169,6 +178,9 @@
                   <div><span data-i18n="project.game.label3">03 / SYSTEMS</span><p data-i18n="project.game.layer3">Unity systems coordinate cards, heroes, enemies, actions, map generation, rewards, and saveable run progression.</p></div>
                 </div>
                 <ul class="project-tags"><li>Unity 6</li><li>C#</li><li>Unity 2D</li><li>URP</li><li>Input System</li></ul>
+                <div class="project-actions">
+                  <a href="https://github.com/KleinNguyen/TheMutantHeroesGame" target="_blank" rel="noopener noreferrer" data-i18n="project.source">Mã nguồn ↗</a>
+                </div>
               </div>
             </div>
           </article>
@@ -198,6 +210,10 @@
                   <div><span data-i18n="project.mobile.label3">03 / LIVE DATA</span><p data-i18n="project.mobile.layer3">Firebase Realtime Database streams project and expense data to the Flutter interface.</p></div>
                 </div>
                 <ul class="project-tags"><li>Flutter</li><li>Dart</li><li>Firebase</li><li>Realtime Database</li><li>Material 3</li></ul>
+                <div class="project-actions">
+                  <a href="demos/index.html?project=expense" data-i18n="project.demo">Demo chạy thử ↗</a>
+                  <a href="https://github.com/KleinNguyen/ProjectTracker/tree/main/cross" target="_blank" rel="noopener noreferrer" data-i18n="project.source">Mã nguồn ↗</a>
+                </div>
               </div>
             </div>
           </article>
@@ -226,7 +242,8 @@
                 </div>
                 <ul class="project-tags"><li>Vue 3</li><li>Vue Router</li><li>Node.js</li><li>Express</li><li>MongoDB</li></ul>
                 <div class="project-actions">
-                  <a href="https://vocab-builder-gold.vercel.app" target="_blank" rel="noreferrer" data-i18n="project.live">Live project ↗</a>
+                  <a href="demos/index.html?project=vocab" data-i18n="project.demo">Demo chạy thử ↗</a>
+                  <a href="https://github.com/KleinNguyen/VocabBuilder" target="_blank" rel="noopener noreferrer" data-i18n="project.source">Mã nguồn ↗</a>
                 </div>
               </div>
             </div>
@@ -251,6 +268,10 @@
                   <div><span data-i18n="project.short.label3">03 / SERVICE ARCHITECTURE</span><p data-i18n="project.short.layer3">A Vue client connects to ASP.NET services for shortening, CRUD, authentication, and API gateway responsibilities.</p></div>
                 </div>
                 <ul class="project-tags"><li>Vue.js</li><li>ASP.NET Core</li><li>Microservices</li><li>Docker</li><li>MassTransit</li></ul>
+                <div class="project-actions">
+                  <a href="demos/index.html?project=shorten" data-i18n="project.demo">Demo chạy thử ↗</a>
+                  <a href="https://github.com/KleinNguyen/ShortenURL" target="_blank" rel="noopener noreferrer" data-i18n="project.source">Mã nguồn ↗</a>
+                </div>
               </div>
             </div>
           </article>
@@ -274,6 +295,10 @@
                   <div><span data-i18n="project.forum.label3">03 / DATA &amp; ACCOUNTS</span><p data-i18n="project.forum.layer3">PHP pages use PDO and parameterised database queries; account passwords are stored as hashes.</p></div>
                 </div>
                 <ul class="project-tags"><li>PHP</li><li>MySQL</li><li>PDO</li><li>HTML</li><li>CSS</li></ul>
+                <div class="project-actions">
+                  <a href="demos/index.html?project=forum" data-i18n="project.demo">Demo chạy thử ↗</a>
+                  <a href="https://github.com/KleinNguyen/forum_system" target="_blank" rel="noopener noreferrer" data-i18n="project.source">Mã nguồn ↗</a>
+                </div>
               </div>
             </div>
           </article>

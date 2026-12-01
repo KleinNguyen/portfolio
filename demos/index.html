@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Interactive browser prototypes for selected portfolio projects." />
+    <title>Interactive project demos — Nguyen Sy Huong</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="demo.css" />
+    <script src="demo.js" defer></script>
+  </head>
+  <body>
+    <header class="demo-header">
+      <div class="demo-shell demo-header-inner">
+        <a class="demo-brand" href="../index.html#projects">
+          <span class="demo-brand-mark">H</span>
+          <span>Nguyen Sy Huong <small>Portfolio demos</small></span>
+        </a>
+        <nav class="demo-project-nav" id="demo-project-nav" aria-label="Project demos"></nav>
+        <div class="demo-header-actions">
+          <span class="prototype-pill" id="prototype-pill"></span>
+          <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch language">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="demo-shell demo-main">
+      <a class="back-link" href="../index.html#projects" id="back-link"></a>
+      <section class="demo-intro">
+        <p class="demo-eyebrow" id="demo-eyebrow"></p>
+        <h1 id="demo-title"></h1>
+        <p class="demo-description" id="demo-description"></p>
+      </section>
+
+      <p class="demo-notice" id="demo-notice" role="note"></p>
+
+      <section class="demo-window" aria-label="Interactive project prototype">
+        <div class="demo-window-bar">
+          <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <strong id="window-title"></strong>
+          <span class="window-status" id="window-status"></span>
+        </div>
+        <div class="demo-app" id="demo-app"></div>
+      </section>
+      <p class="demo-feedback" id="demo-feedback" role="status" aria-live="polite"></p>
+    </main>
+
+    <footer class="demo-footer">
+      <div class="demo-shell">
+        <span id="footer-note"></span>
+        <a href="../index.html#projects" id="footer-back"></a>
+      </div>
+    </footer>
+  </body>
+</html>
